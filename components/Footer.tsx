@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SHOP_GO_PATH, SHOP_NAME, SHOP_URL } from "@/lib/products";
 import { freebiePath, freebies } from "@/lib/freebies";
 import { toolPath, tools } from "@/lib/tools";
+import { INSTAGRAM_URL } from "@/components/InfoPage";
 
 /**
  * O rodape do site inteiro.
@@ -44,6 +45,31 @@ export default function Footer() {
               {f.label}
             </Link>
           ))}
+          <Link
+            className="inline-flex min-h-11 items-center transition-colors hover:text-ink"
+            href="/about"
+          >
+            About
+          </Link>
+          <Link
+            className="inline-flex min-h-11 items-center transition-colors hover:text-ink"
+            href="/contact"
+          >
+            Contact
+          </Link>
+          <Link
+            className="inline-flex min-h-11 items-center transition-colors hover:text-ink"
+            href="/privacy"
+          >
+            Privacy
+          </Link>
+          <a
+            className="inline-flex min-h-11 items-center transition-colors hover:text-ink"
+            href={INSTAGRAM_URL}
+            rel="me noopener"
+          >
+            Instagram
+          </a>
           <a
             className="inline-flex min-h-11 items-center transition-colors hover:text-ink"
             href={SHOP_GO_PATH}

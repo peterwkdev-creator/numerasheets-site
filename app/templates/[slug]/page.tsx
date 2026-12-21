@@ -215,7 +215,7 @@ export default async function Page({ params }: Params) {
                 Get it on {SHOP_NAME} — ${p.price.toFixed(2)}
               </a>
               <span className="font-mono text-[12.5px] uppercase tracking-[0.08em] text-slate">
-                One payment · instant download
+                {isNotion ? "One payment · instant access" : "One payment · instant download"}
               </span>
             </div>
 
@@ -226,9 +226,11 @@ export default async function Page({ params }: Params) {
                 conteudo visivel ao leitor. Adicionada em 02/09/2026, depois de
                 o Search Console apontar o campo como faltando. */}
             <p className="mt-3 text-[13.5px] leading-relaxed text-slate">
-              Digital download — the files are yours as soon as you pay, so
-              there are no returns. What the file does is shown above and in
-              the listing photos, before you buy.
+              {/* O Notion nao e arquivo (levantamento de 21/12/2026: a caixa
+                  dizia "download" ao lado de "not a file you download"). */}
+              {isNotion
+                ? "Digital product — the duplicate link is yours as soon as you pay, so there are no returns. What the template does is shown above and in the listing photos, before you buy."
+                : "Digital download — the files are yours as soon as you pay, so there are no returns. What the file does is shown above and in the listing photos, before you buy."}
             </p>
           </div>
 
@@ -367,7 +369,7 @@ export default async function Page({ params }: Params) {
             Get it on {SHOP_NAME} — ${p.price.toFixed(2)}
           </a>
           <span className="font-mono text-[12.5px] uppercase tracking-[0.08em] text-slate">
-            One payment · instant download
+            {isNotion ? "One payment · instant access" : "One payment · instant download"}
           </span>
         </div>
         </section>

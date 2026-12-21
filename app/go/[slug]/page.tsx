@@ -26,10 +26,16 @@ const ESPERA = 1;
 
 type Params = { params: Promise<{ slug: string }> };
 
+// UTM so aqui, na saida do site (21/12/2026): o JSON-LD e o sitemap seguem com
+// a URL limpa da listagem. `utm_content` e o slug, para separar produto de loja.
+const comUtm = (url: string, slug: string) =>
+  `${url}${url.includes("?") ? "&" : "?"}utm_source=numerasheets.com&utm_medium=referral&utm_campaign=site&utm_content=${slug}`;
+
 const destino = (slug: string) => {
-  if (slug === SHOP_GO_SLUG) return { url: SHOP_URL, nome: "The NumeraSheets shop" };
+  if (slug === SHOP_GO_SLUG)
+    return { url: comUtm(SHOP_URL, slug), nome: "The NumeraSheets shop" };
   const p = products.find((x) => x.slug === slug);
-  return p ? { url: listingUrl(p), nome: p.name } : undefined;
+  return p ? { url: comUtm(listingUrl(p), slug), nome: p.name } : undefined;
 };
 
 export function generateStaticParams() {

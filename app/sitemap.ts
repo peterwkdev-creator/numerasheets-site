@@ -44,6 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    // As paginas minimas de 21/12/2026.
+    ...["about", "contact", "privacy"].map((h) => ({
+      url: `${SITE_URL}/${h}`,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    })),
     ...products.map((p) => ({
       url: productUrl(p),
       changeFrequency: "monthly" as const,
