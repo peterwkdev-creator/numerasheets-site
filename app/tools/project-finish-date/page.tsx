@@ -37,6 +37,36 @@ export const metadata: Metadata = {
   },
 };
 
+const guide = [
+  "\u201cWhen will it be finished?\u201d has a definite answer once three things are written down: the day work starts, how many days each task takes, and which task has to be done before another can begin. The finish date is not a guess on top of those; it is arithmetic on them.",
+  "Take a small website job that starts on 2 March. The brief takes 3 days, so it runs 2 to 4 March. Design takes 10 days and waits for the brief, so it starts on 5 March and ends on 14 March. Copywriting also waits for the brief, 4 days, 5 to 8 March, alongside design. The build takes 12 days and waits for design: 15 to 26 March. The project is finished on 26 March, the latest finish of any task.",
+  "If the client was promised 31 March, the plan has 5 days of slack. Now let design run 5 days over. The build moves to 20 to 31 March, the finish date lands on the promise and the slack is gone. Copywriting could have run a week late with no effect at all, because nothing waits for it and it ends long before the build. That is why the calculator names the one task that sets the date: it is the only place where a delay costs you.",
+  "Two habits make the date honest. Count the days you can actually work: the calculator counts calendar days, so a 10-working-day task on a five-day week is about 14 calendar days. And keep the promised date separate from the computed one. The due date is what you told someone; the finish date is what the plan says; the difference is your margin, and it is worth knowing before anyone asks.",
+];
+
+const faqs = [
+  {
+    q: "How do I calculate a project finish date?",
+    a: "Give each task a duration and say which task it waits for. Each task starts on the later of the project start and the day after the task it waits for ends, and finishes its duration later. The project finish date is the latest finish of any task. The calculator above does exactly that as you type.",
+  },
+  {
+    q: "Does it skip weekends and holidays?",
+    a: "No. Durations are calendar days. If your team works five days a week, enter about 7 calendar days for every 5 working days, and add the holidays that fall inside the plan.",
+  },
+  {
+    q: "What is slack, and why does it matter?",
+    a: "Slack is the number of days between the computed finish date and the date you promised. Positive means room to absorb a delay; negative means the plan, as written, is late before it starts.",
+  },
+  {
+    q: "Why didn\u2019t the finish date move when I made a task longer?",
+    a: "Because that task does not set the date. Only the task that ends last, and the chain of tasks it waits for, moves the finish. Lengthen anything else and the date stays put until that task becomes the last one to end.",
+  },
+  {
+    q: "Is my plan saved or sent anywhere?",
+    a: "No. It is calculated in your browser and forgotten when you close the page. To keep a plan, with a Gantt timeline and hours per person, use the spreadsheet below.",
+  },
+];
+
 export default function Page() {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -118,6 +148,43 @@ export default function Page() {
               And it is arithmetic, not a promise. It assumes the durations you
               typed are the durations you get.
             </p>
+          </div>
+        </section>
+
+        {/* Guia + FAQ (21/12/2026, pacote do B-Max): responde as consultas do
+            Search Console desta pagina ("when will it be finished", "finish
+            date", "project due date"; `progress/guia-faq-2112.md` no repo do
+            projeto). O exemplo segue a regra do `lib/schedule.ts`: a tarefa
+            termina em inicio + duracao - 1, a seguinte comeca no dia depois. */}
+        <section className="mt-20 max-w-3xl border-t border-rule pt-12">
+          <h2 className="t-section text-[1.6rem]">
+            Working out when a project will be finished
+          </h2>
+          {guide.map((t) => (
+            <p key={t.slice(0, 40)} className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">
+              {t}
+            </p>
+          ))}
+          <h3 className="mt-10 text-[13px] uppercase tracking-[0.09em] text-slate">
+            Questions
+          </h3>
+          <div className="faq mt-3 divide-y divide-rule border-y border-rule">
+            {faqs.map((f) => (
+              <details key={f.q} className="group py-2">
+                <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-6 text-[16px] font-medium leading-snug">
+                  {f.q}
+                  <span
+                    aria-hidden
+                    className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-rule text-[15px] leading-none text-slate transition-transform duration-200 group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-1 max-w-2xl pb-2 pr-10 text-[14.5px] leading-relaxed text-ink-soft">
+                  {f.a}
+                </p>
+              </details>
+            ))}
           </div>
         </section>
 

@@ -53,6 +53,10 @@ jobs:
       # Fixadas por SHA (a tag se move); o dependabot sobe o SHA e o comentario.
       # Versao do comentario lida na API do GitHub em 20/10/2026.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # Historico inteiro: o passo do IndexNow compara com o commit de
+          # antes do push (`github.event.before`), que o clone raso nao tem.
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
           node-version: 24
@@ -82,3 +86,26 @@ jobs:
           --project-name="$PROJETO"
           --branch="${GITHUB_REF_NAME}"
           --commit-hash="$(git rev-parse HEAD)"
+      # IndexNow (21/12/2026): avisa Bing e cia. das URLs que este push mudou.
+      # Depois do deploy, porque o motor confere a chave no ar
+      # (`<chave>.txt` na raiz). So roda em producao (main) -- o
+      # `branches: [main]` acima ja garante. O mapeamento arquivo -> URL esta
+      # no cabecalho de `scripts/indexnow.mjs`. Sem `before` valido
+      # (workflow_dispatch, primeiro push), o script manda o sitemap inteiro.
+      - name: Avisar o IndexNow
+        env:
+          ANTES: ${{ github.event.before }}
+        run: |
+          CHAVE=$(ls out | grep -E '^[0-9a-f]{32}\.txt$' | sed 's/\.txt$//')
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "https://numerasheets.com/$CHAVE.txt" | grep -qx "$CHAVE"; then break; fi
+            echo "chave ainda nao esta no ar ($i/6)"; sleep 10
+          done
+          if [ -n "$ANTES" ] && git cat-file -e "$ANTES^{commit}" 2>/dev/null; then
+            git diff --name-only "$ANTES" HEAD > alterados.txt
+            echo "Alterados desde $ANTES:"; cat alterados.txt
+            # -r: diff vazio nao chama o script (sem argumento ele manda tudo).
+            xargs -r -a alterados.txt -d '\n' node scripts/indexnow.mjs
+          else
+            node scripts/indexnow.mjs --all
+          fi

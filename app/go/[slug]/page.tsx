@@ -27,7 +27,8 @@ const ESPERA = 1;
 type Params = { params: Promise<{ slug: string }> };
 
 // UTM so aqui, na saida do site (21/12/2026): o JSON-LD e o sitemap seguem com
-// a URL limpa da listagem. `utm_content` e o slug, para separar produto de loja.
+// a URL limpa da listagem. `utm_content` e o slug, para separar produto de loja;
+// o script da pagina acrescenta `--<pagina de origem>` (abaixo).
 const comUtm = (url: string, slug: string) =>
   `${url}${url.includes("?") ? "&" : "?"}utm_source=numerasheets.com&utm_medium=referral&utm_campaign=site&utm_content=${slug}`;
 
@@ -61,13 +62,28 @@ export default async function Go({ params }: Params) {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-paper px-6">
-      <meta httpEquiv="refresh" content={`${ESPERA};url=${d.url}`} />
+      {/* A pagina de origem na UTM (21/12/2026, pacote do B-Max): sem ela o
+          "1 clique de saida por pagina" nao se atribui. O export e estatico e
+          os botoes da loja estao no cabecalho e no rodape de toda pagina, entao
+          a origem vem do `document.referrer` (mesmo host; a politica
+          strict-origin-when-cross-origin manda o caminho inteiro) e vira
+          `utm_content=<slug>--<caminho-com-hifens>`, "home" na raiz. Sem JS, o
+          refresh do <noscript> segue com o slug so, como antes. */}
+      <noscript>
+        <meta httpEquiv="refresh" content={`${ESPERA};url=${d.url}`} />
+      </noscript>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){var u=${JSON.stringify(d.url)};try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.host===location.host){var f=r.pathname.split("/").filter(Boolean).join("-").replace(/[^a-zA-Z0-9-]/g,"").toLowerCase()||"home";u=u.replace(/(utm_content=[^&]*)/,"$1--"+f);var a=document.getElementById("go-now");if(a)a.href=u;}}catch(e){}setTimeout(function(){location.replace(u)},${ESPERA * 1000});})();`,
+        }}
+      />
       {/* Tres linhas, nao uma frase: em 390 px a frase quebrava deixando
           "Etsy…" sozinho, e o "Go now" tinha 20 px de altura para o dedo. */}
       <div className="text-center">
         <p className="text-[19px] font-medium text-ink">Opening {SHOP_NAME}…</p>
         <p className="mt-1.5 text-[15px] leading-relaxed text-slate">{d.nome}</p>
         <a
+          id="go-now"
           className="mt-4 inline-flex min-h-11 items-center px-3 text-[15px] font-medium text-ink underline"
           href={d.url}
         >

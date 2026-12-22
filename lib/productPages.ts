@@ -101,8 +101,15 @@ export const productPages: Record<string, ProductPage> = {
         "In the example file, two orders of the same tote bag — 32.50 each, same marketplace, same week — keep 17.46 and 12.59. The only difference is a Yes in the offsite-ad column. Across sixteen orders on two channels, fees take almost 12% of gross revenue: the number the payout email never separates out.",
         "The rates sit in one row per place you sell, so the same item sold on Etsy and on your own site shows two different profit figures, and when a rate changes you correct one cell instead of every formula. The marketplace row comes prefilled from the published fee policy; check it against your own account, because rates vary by country.",
         "The Dashboard adds revenue and profit month by month with a chart, profit by product — which item is worth making, not just which one sells most — and fees split by type. There is room for 60 products, 2,000 orders and 500 general business expenses.",
+        // 21/12/2026 (pacote do B-Max): a consulta "etsy seller bookkeeping
+        // spreadsheet" (posicao 30) pede o que a escrituracao precisa ter.
+        "Bookkeeping for a small shop comes down to two lists kept honestly: every order, with what the platform took from it, and every cost that is not tied to one order — packaging bought in bulk, a printer, software, postage supplies. Here the orders go on the Sales tab, where each one\u2019s fees and profit are worked out, and the general costs go on the Expenses tab with a date, a category and a description, in the same file. Fill it in once a week from your orders page and receipts, and at year end the order totals by month, product and fee type are already done, with the year\u2019s other costs listed next to them.",
       ],
       faqs: [
+        {
+          q: "What should a bookkeeping spreadsheet for an online shop include?",
+          a: "One row per order with its price, shipping charged, each platform fee and cost of goods; one row per general business expense with a date and a category; and totals by month. This file works out the order side for you, with revenue, fees and net profit by month and profit by product; the general expenses are a dated list you total yourself.",
+        },
         {
           q: "Does it import my Etsy orders?",
           a: "No. You enter each sale yourself; nothing connects to your shop, which is also why there is no login and no subscription.",
